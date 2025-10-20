@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diwali Festival</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0c2461, #1e3799, #4a69bd);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 400px;
+            max-height: 100vh;
+        }
+
+        .form-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            transition: all 0.5s ease;
+            overflow: hidden;
+        }
+
+        .login-form, .signup-form, .dashboard, .section-page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.5s ease;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Hide scrollbar */
+        .login-form::-webkit-scrollbar,
+        .signup-form::-webkit-scrollbar,
+        .dashboard::-webkit-scrollbar,
+        .section-page::-webkit-scrollbar {
+            display: none;
+        }
+
+        .login-form,
+        .signup-form,
+        .dashboard,
+        .section-page {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .login-form, .signup-form {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .dashboard, .section-page {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+        }
+
+        .dashboard.active, .section-page.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: all;
+        }
+
+        .login-form.active, .signup-form.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .login-form.hidden, .signup-form.hidden {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+        }
+
+        /* Header Styles */
+        .dashboard-header, .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-shrink: 0;
+        }
+
+        .dashboard-title, .section-title {
+            color: #ff9f43;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff9f43, #ffaf40);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* App Grid */
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            flex-grow: 1;
+            margin-bottom: 15px;
+        }
+
+        .app-tile {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            min-height: 100px;
+            position: relative;
+        }
+
+        .app-tile:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .update-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .app-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: #ff9f43;
+        }
+
+        .app-title {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Section Content */
+        .section-content {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 10px 0;
+        }
+
+        .wish-card, .design-card, .recipe-card, .offer-card, .event-card, .game-card, .update-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .wish-card:hover, .design-card:hover, .recipe-card:hover, .offer-card:hover, .event-card:hover, .game-card:hover, .update-card:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .update-card.new {
+            border-left: 4px solid #ff9f43;
+        }
+
+        .card-title {
+            color: #ff9f43;
+            font-size: 16px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .card-subtitle {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .card-content {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .update-features {
+            margin: 10px 0;
+            padding-left: 15px;
+        }
+
+        .update-features li {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 13px;
+            margin-bottom: 5px;
+            list-style-type: disc;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 40px;
+        }
+
+        .action-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 15px;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 12px;
+        }
+
+        .action-btn:hover {
+            background: rgba(255, 159, 67, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .update-btn {
+            background: linear-gradient(45deg, #ff9f43, #ffaf40) !important;
+        }
+
+        /* Form Styles */
+        h2 {
+            color: #ff9f43;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 26px;
+            text-shadow: 0 2px 10px rgba(255, 159, 67, 0.5);
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 18px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        input:focus {
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, #ff9f43, #ffaf40);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(255, 159, 67, 0.4);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 159, 67, 0.6);
+        }
+
+        .links {
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .links a:hover {
+            color: #ff9f43;
+        }
+
+        .social-login {
+            margin-top: 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 12px;
+        }
+
+        .social-icons div {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+        }
+
+        .social-icons div:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Diwali Elements */
+        .diya {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            z-index: 5;
+        }
+
+        .diya-body {
+            width: 50px;
+            height: 35px;
+            background: #ff9f43;
+            border-radius: 50% 50% 0 0;
+            position: relative;
+        }
+
+        .diya-body:before {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 12px;
+            background: #ff9f43;
+            border-radius: 50%;
+            bottom: -6px;
+            left: 12px;
+        }
+
+        .flame {
+            position: absolute;
+            width: 12px;
+            height: 20px;
+            background: #ffd700;
+            border-radius: 50% 50% 20% 20%;
+            top: -15px;
+            left: 19px;
+            box-shadow: 0 0 12px 4px #ff9f43;
+            animation: flicker 1.5s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0%, 100% { transform: scaleY(1) rotate(-2deg); }
+            50% { transform: scaleY(1.1) rotate(2deg); }
+        }
+
+        .firework {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .rangoli {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, #ff9f43, #ff6b6b, #4a69bd);
+            opacity: 0.2;
+            border-radius: 50%;
+            filter: blur(15px);
+            z-index: 1;
+        }
+
+        .message {
+            position: absolute;
+            top: 15px;
+            width: 100%;
+            text-align: center;
+            color: #ff9f43;
+            font-size: 20px;
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(255, 159, 67, 0.7);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .notification {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transform: translateX(150%);
+            transition: transform 0.5s;
+            z-index: 100;
+            max-width: 300px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.1) !important;
+            color: white !important;
+            margin-top: 15px;
+            padding: 10px !important;
+            font-size: 13px !important;
+            box-shadow: none !important;
+            flex-shrink: 0;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 107, 107, 0.3) !important;
+        }
+
+        /* Positioning elements */
+        .diya:nth-child(1) {
+            top: 8%;
+            left: 8%;
+        }
+
+        .diya:nth-child(2) {
+            top: 8%;
+            right: 8%;
+        }
+
+        .diya:nth-child(3) {
+            bottom: 8%;
+            left: 8%;
+        }
+
+        .diya:nth-child(4) {
+            bottom: 8%;
+            right: 8%;
+        }
+
+        .rangoli:nth-child(5) {
+            top: 4%;
+            left: 4%;
+        }
+
+        .rangoli:nth-child(6) {
+            bottom: 4%;
+            right: 4%;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+            
+            .container {
+                max-width: 100%;
+            }
+            
+            .login-form, .signup-form, .dashboard, .section-page {
+                padding: 20px 15px;
+                height: 480px;
+            }
+            
+            .diya {
+                transform: scale(0.6);
+            }
+            
+            .app-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-header, .section-header {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="message">Happy Diwali!</div>
+    
+    <!-- Diya Elements -->
+    <div class="diya">
+        <div class="flame"></div>
+        <div class="diya-body"></div>
+    </div>
+    <div class="diya">
+        <div class="flame"></div>
+        <div class="diya-body"></div>
+    </div>
+    <div class="diya">
+        <div class="flame"></div>
+        <div class="diya-body"></div>
+    </div>
+    <div class="diya">
+        <div class="flame"></div>
+        <div class="diya-body"></div>
+    </div>
+    
+    <!-- Rangoli Elements -->
+    <div class="rangoli"></div>
+    <div class="rangoli"></div>
+    
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+    
+    <!-- Login Form -->
+    <div class="container">
+        <div class="form-container">
+            <!-- Login Form -->
+            <div class="login-form active" id="loginForm">
+                <h2><i class="fas fa-star"></i> Diwali Festival <i class="fas fa-star"></i></h2>
+                <div class="input-group">
+                    <input type="text" id="loginUsername" placeholder="Username or Email" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                </div>
+                <button id="loginBtn">Sign In</button>
+                <div class="links">
+                    <a id="forgotPassword">Forgot Password?</a>
+                    <a id="showSignup">Create Account</a>
+                </div>
+                <div class="social-login">
+                    <p style="color: rgba(255,255,255,0.7); margin-bottom: 10px; text-align: center;">Or sign in with</p>
+                    <div class="social-icons">
+                        <div id="googleLogin"><i class="fab fa-google"></i></div>
+                        <div id="facebookLogin"><i class="fab fa-facebook-f"></i></div>
+                        <div id="twitterLogin"><i class="fab fa-twitter"></i></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Signup Form -->
+            <div class="signup-form hidden" id="signupForm">
+                <h2><i class="fas fa-star"></i> Create Account <i class="fas fa-star"></i></h2>
+                <div class="input-group">
+                    <input type="text" id="signupName" placeholder="Full Name" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="signupEmail" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="signupPassword" placeholder="Password" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="signupConfirmPassword" placeholder="Confirm Password" required>
+                </div>
+                <button id="signupBtn">Create Account</button>
+                <div class="links">
+                    <a id="showLogin">Already have an account?</a>
+                </div>
+            </div>
+            
+            <!-- Dashboard -->
+            <div class="dashboard" id="dashboard">
+                <div class="dashboard-header">
+                    <div class="dashboard-title">Diwali Festival</div>
+                    <div class="user-info">
+                        <div class="user-avatar" id="userAvatar">U</div>
+                        <span id="userName">User</span>
+                    </div>
+                </div>
+                
+                <div class="app-grid">
+                    <div class="app-tile" id="diwaliWishes">
+                        <div class="app-icon"><i class="fas fa-praying-hands"></i></div>
+                        <div class="app-title">Diwali Wishes</div>
+                    </div>
+                    <div class="app-tile" id="rangoliDesigns">
+                        <div class="app-icon"><i class="fas fa-draw-polygon"></i></div>
+                        <div class="app-title">Rangoli Designs</div>
+                    </div>
+                    <div class="app-tile" id="diwaliRecipes">
+                        <div class="app-icon"><i class="fas fa-utensils"></i></div>
+                        <div class="app-title">Diwali Recipes</div>
+                    </div>
+                    <div class="app-tile" id="diwaliOffers">
+                        <div class="app-icon"><i class="fas fa-gift"></i></div>
+                        <div class="app-title">Festival Offers</div>
+                    </div>
+                    <div class="app-tile" id="diwaliEvents">
+                        <div class="app-icon"><i class="fas fa-calendar-alt"></i></div>
+                        <div class="app-title">Diwali Events</div>
+                    </div>
+                    <div class="app-tile" id="diwaliGames">
+                        <div class="app-icon"><i class="fas fa-gamepad"></i></div>
+                        <div class="app-title">Diwali Games</div>
+                    </div>
+                    <div class="app-tile" id="appUpdates">
+                        <div class="update-badge">3</div>
+                        <div class="app-icon"><i class="fas fa-sync-alt"></i></div>
+                        <div class="app-title">App Updates</div>
+                    </div>
+                </div>
+                
+                <button class="logout-btn" id="logoutBtn">Logout</button>
+            </div>
+            
+            <!-- Section Pages -->
+            <div class="section-page" id="diwaliWishesPage">
+                <div class="section-header">
+                    <button class="back-btn" id="backFromWishes"><i class="fas fa-arrow-left"></i></button>
+                    <div class="section-title">Diwali Wishes</div>
+                    <div class="user-avatar" style="visibility: hidden;">U</div>
+                </div>
+                <div class="section-content">
+                    <div class="wish-card">
+                        <div class="card-title">Traditional Diwali Greeting</div>
+                        <div class="card-content">
+                            "Wishing you and your family a Diwali filled with joy, prosperity, and happiness. May the divine light of Diwali spread into your life peace, prosperity, fortune, and good health."
+                        </div>
+                        <button class="action-btn" onclick="copyToClipboard(this)">Copy Wish</button>
+                    </div>
+                    <div class="wish-card">
+                        <div class="card-title">For Friends</div>
+                        <div class="card-content">
+                            "May this Diwali bring new happiness, new goals, new achievements, and a new inspiration to your life. Wishing you a successful and glorious Diwali, my dear friend!"
+                        </div>
+                        <button class="action-btn" onclick="copyToClipboard(this)">Copy Wish</button>
+                    </div>
+                    <div class="wish-card">
+                        <div class="card-title">For Business</div>
+                        <div class="card-content">
+                            "May this Diwali bring new opportunities your way and light up your path to success. Wishing prosperity and growth for your business. Happy Diwali!"
+                        </div>
+                        <button class="action-btn" onclick="copyToClipboard(this)">Copy Wish</button>
+                    </div>
+                    <div class="wish-card">
+                        <div class="card-title">Short & Sweet</div>
+                        <div class="card-content">
+                            "Wishing you a sparkling Diwali! May your life be as colorful and bright as the lights of Diwali."
+                        </div>
+                        <button class="action-btn" onclick="copyToClipboard(this)">Copy Wish</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-page" id="rangoliDesignsPage">
+                <div class="section-header">
+                    <button class="back-btn" id="backFromDesigns"><i class="fas fa-arrow-left"></i></button>
+                    <div class="section-title">Rangoli Designs</div>
+                    <div class="user-avatar" style="visibility: hidden;">U</div>
+                </div>
+                <div class="section-content">
+                    <div class="design-card">
+                        <div class="card-image"><i class="fas fa-star-of-david"></i></div>
+                        <div class="card-title">Traditional Flower Rangoli</div>
+                        <div class="card-content">
+                            Beautiful floral pattern using marigold petals, rose petals, and colored rice. Perfect for your doorstep.
+                        </div>
+                        <button class="action-btn" onclick="showNotification('Design saved to your favorites!')">Save Design</button>
+                    </div>
+                    <div class="design-card">
+                        <div class="card-image"><i class="fas fa-dharmachakra"></i></div>
+                        <div class="card-title">Peacock Feather Design</div>
+                        <div class="card-content">
+                            Elegant peacock feather pattern using vibrant blue, green, and gold colors.
+                        </div>
+                        <button class="action-btn" onclick="showNotification('Design saved to your favorites!')">Save Design</button>
+                    </div>
+                    <div class="design-card">
+                        <div class="card-image"><i class="fas fa-om"></i></div>
+                        <div class="card-title">Diya Pattern Rangoli</div>
+                        <div class="card-content">
+                            Traditional diya arrangement with intricate patterns using colored sand and flowers.
+                        </div>
+                        <button class="action-btn" onclick="showNotification('Design saved to your favorites!')">Save Design</button>
+                    </div>
+                    <div class="design-card">
+                        <div class="card-image"><i class="fas fa-infinity"></i></div>
+                        <div class="card-title">Modern Geometric Design</div>
+                        <div class="card-content">
+                            Contemporary geometric patterns with symmetric shapes and modern color combinations.
+                        </div>
+                        <button class="action-btn" onclick="showNotification('Design saved to your favorites!')">Save Design</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-page" id="diwaliRecipesPage">
+                <div class="section-header">
+                    <button class="back-btn" id="backFromRecipes"><i class="fas fa-arrow-left"></i></button>
+                    <div class="section-title">Diwali Recipes</div>
+                    <div class="user-avatar" style="visibility: hidden;">U</div>
+                </div>
+                <div class="section-content">
+                    <div class="recipe-card">
+                        <div class="card-image"><i class="fas fa-cookie"></i></div>
+                        <div class="card-title">Gulab Jamun</div>
+                        <div class="card-content">
+                            Soft, melt-in-your-mouth milk solids balls soaked in sweet rose-flavored syrup.
+                        </div>
+                        <button class="action-btn" onclick="showNotification('Recipe saved to your cookbook!')">Save Recipe</button>
+                    </div>
+                    <div class="recipe-card">
+                        <div class="card-image"><i class="fas fa-candy-cane"></i></div>
+                        <div class="card-title">Kaju Katli</div>
+                        <div class="card-content">
+                            Diamond-shaped cashew fudge with silver leaf decoration. A Diwali favorite!
+                        </div>
+                        <button class="action-btn" onclick="showNotification('Recipe saved to your cookbook!')">Save Recipe</button>
+                    </div>
+                    <div class="recipe-card">
+                        <div class="card-image"><i class="fas fa-stroopwafel"></i></div>
+                        <div class="card-title">Besan Ladoo</div>
+                        <div class="card-content">
+                            Sweet gram flour balls flavored with cardamom and garnished with nuts.
+                        </div>
+                        <button class="action-btn" onclick="showNotification('Recipe saved to your cookbook!')">Save Recipe</button>
+                    </div>
+                    <div class="recipe-card">
+                        <div class="card-image"><i class="fas fa-pie-chart"></i></div>
+                        <div class="card-title">Soan Papdi</div>
+                        <div class="card-content">
+                            Flaky, crisp sweet made with gram flour, sugar, and ghee. Light and delicious.
+                        </div>
+                        <button class="action-btn" onclick="showNotification('Recipe saved to your cookbook!')">Save Recipe</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-page" id="diwaliOffersPage">
+                <div class="section-header">
+                    <button class="back-btn" id="backFromOffers"><i class="fas fa-arrow-left"></i></button>
+                    <div class="section-title">Festival Offers</div>
+                    <div class="user-avatar" style="visibility: hidden;">U</div>
+                </div>
+                <div class="section-content">
+                    <div class="offer-card">
+                        <div class="card-title">50% Off on Traditional Wear</div>
+                        <div class="card-content">
+                            Get amazing discounts on ethnic wear for the whole family. Valid until Diwali.
+                        </div>
+                        <button class="action-btn" onclick="showNotification('Offer code copied: DIWALI50')">Get Offer</button>
+                    </div>
+                    <div class="offer-card">
+                        <div class="card-title">Buy 1 Get 1 Free on Sweets</div>
+                        <div class="card-content">
+                            Special Diwali offer at all participating sweet shops. Don't miss out!
+                        </div>
+                        <button class="action-btn" onclick="showNotification('Offer activated! Show this at checkout.')">Get Offer</button>
+                    </div>
+                    <div class="offer-card">
+                        <div class="card-title">30% Off on Home Decor</div>
+                        <div class="card-content">
+                            Decorate your home with beautiful Diwali decorations at special prices.
+                        </div>
+                        <button class="action-btn" onclick="showNotification('Offer code copied: DECOR30')">Get Offer</button>
+                    </div>
+                    <div class="offer-card">
+                        <div class="card-title">Free Gift with Every Purchase</div>
+                        <div class="card-content">
+                            Shop for Diwali and receive a special gift with every purchase above ₹2000.
+                        </div>
+                        <button class="action-btn" onclick="showNotification('Offer details saved!')">Get Offer</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-page" id="diwaliEventsPage">
+                <div class="section-header">
+                    <button class="back-btn" id="backFromEvents"><i class="fas fa-arrow-left"></i></button>
+                    <div class="section-title">Diwali Events</div>
+                    <div class="user-avatar" style="visibility: hidden;">U</div>
+                </div>
+                <div class="section-content">
+                    <div class="event-card">
+                        <div class="card-title">Community Diwali Puja</div>
+                        <div class="card-content">
+                            Date: November 12, 2023<br>
+                            Time: 6:00 PM<br>
+                            Location: Community Hall
+                        </div>
+                        <button class="action-btn" onclick="showNotification('Event added to your calendar!')">RSVP</button>
+                    </div>
+                    <div class="event-card">
+                        <div class="card-title">Diwali Cultural Festival</div>
+                        <div class="card-content">
+                            Date: November 10-12, 2023<br>
+                            Time: 4:00 PM - 10:00 PM<br>
+                            Location: City Park
+                        </div>
+                        <button class="action-btn" onclick="showNotification('Event added to your calendar!')">RSVP</button>
+                    </div>
+                    <div class="event-card">
+                        <div class="card-title">Fireworks Display</div>
+                        <div class="card-content">
+                            Date: November 12, 2023<br>
+                            Time: 8:00 PM<br>
+                            Location: Riverside Park
+                        </div>
+                        <button class="action-btn" onclick="showNotification('Event added to your calendar!')">RSVP</button>
+                    </div>
+                    <div class="event-card">
+                        <div class="card-title">Diwali Food Fair</div>
+                        <div class="card-content">
+                            Date: November 11-13, 2023<br>
+                            Time: 11:00 AM - 9:00 PM<br>
+                            Location: Exhibition Grounds
+                        </div>
+                        <button class="action-btn" onclick="showNotification('Event added to your calendar!')">RSVP</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-page" id="diwaliGamesPage">
+                <div class="section-header">
+                    <button class="back-btn" id="backFromGames"><i class="fas fa-arrow-left"></i></button>
+                    <div class="section-title">Diwali Games</div>
+                    <div class="user-avatar" style="visibility: hidden;">U</div>
+                </div>
+                <div class="section-content">
+                    <div class="game-card">
+                        <div class="card-title">Diwali Quiz</div>
+                        <div class="card-content">
+                            Test your knowledge about Diwali traditions, history, and customs with this fun quiz.
+                        </div>
+                        <button class="action-btn" onclick="startGame('quiz')">Play Now</button>
+                    </div>
+                    <div class="game-card">
+                        <div class="card-title">Rangoli Designer</div>
+                        <div class="card-content">
+                            Create your own virtual rangoli designs with various colors and patterns.
+                        </div>
+                        <button class="action-btn" onclick="startGame('rangoli')">Play Now</button>
+                    </div>
+                    <div class="game-card">
+                        <div class="card-title">Diwali Memory Match</div>
+                        <div class="card-content">
+                            Match pairs of Diwali-themed cards in this classic memory game.
+                        </div>
+                        <button class="action-btn" onclick="startGame('memory')">Play Now</button>
+                    </div>
+                    <div class="game-card">
+                        <div class="card-title">Fireworks Simulator</div>
+                        <div class="card-content">
+                            Create beautiful virtual fireworks displays with different colors and patterns.
+                        </div>
+                        <button class="action-btn" onclick="startGame('fireworks')">Play Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- App Updates Page -->
+            <div class="section-page" id="appUpdatesPage">
+                <div class="section-header">
+                    <button class="back-btn" id="backFromUpdates"><i class="fas fa-arrow-left"></i></button>
+                    <div class="section-title">App Updates</div>
+                    <div class="user-avatar" style="visibility: hidden;">U</div>
+                </div>
+                <div class="section-content">
+                    <div class="update-card new">
+                        <div class="card-title">Version 2.1.0 - Diwali Special</div>
+                        <div class="card-subtitle">Released: November 1, 2023</div>
+                        <div class="card-content">
+                            Major update with new Diwali features and improvements for the festival season.
+                        </div>
+                        <ul class="update-features">
+                            <li>Added new Diwali Wishes collection with copy-to-clipboard feature</li>
+                            <li>Enhanced Rangoli Designs section with interactive patterns</li>
+                            <li>Improved performance and faster loading times</li>
+                            <li>Added dark mode support for better viewing</li>
+                            <li>Fixed minor bugs and stability improvements</li>
+                        </ul>
+                        <button class="action-btn update-btn" onclick="showNotification('App is up to date!')">Check for Updates</button>
+                    </div>
+                    
+                    <div class="update-card">
+                        <div class="card-title">Version 2.0.5</div>
+                        <div class="card-subtitle">Released: October 25, 2023</div>
+                        <div class="card-content">
+                            Performance improvements and new Diwali recipes added.
+                        </div>
+                        <ul class="update-features">
+                            <li>Added 10 new traditional Diwali recipes</li>
+                            <li>Improved app navigation and transitions</li>
+                            <li>Optimized memory usage for better performance</li>
+                            <li>Fixed issues with notification system</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="update-card">
+                        <div class="card-title">Version 2.0.0</div>
+                        <div class="card-subtitle">Released: October 15, 2023</div>
+                        <div class="card-content">
+                            Complete redesign with new features for Diwali 2023.
+                        </div>
+                        <ul class="update-features">
+                            <li>New Diwali-themed user interface</li>
+                            <li>Added Diwali Games section with interactive content</li>
+                            <li>Enhanced Events section with RSVP functionality</li>
+                            <li>Improved user authentication system</li>
+                            <li>Added social sharing features</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="update-card">
+                        <div class="card-title">Version 1.5.0</div>
+                        <div class="card-subtitle">Released: September 30, 2023</div>
+                        <div class="card-content">
+                            Foundation update with core Diwali features.
+                        </div>
+                        <ul class="update-features">
+                            <li>Initial release with basic Diwali content</li>
+                            <li>Diwali Wishes and Recipes sections</li>
+                            <li>User registration and login system</li>
+                            <li>Basic rangoli designs collection</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const dashboard = document.getElementById('dashboard');
+        const showSignup = document.getElementById('showSignup');
+        const showLogin = document.getElementById('showLogin');
+        const loginBtn = document.getElementById('loginBtn');
+        const signupBtn = document.getElementById('signupBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const forgotPassword = document.getElementById('forgotPassword');
+        const notification = document.getElementById('notification');
+        const userName = document.getElementById('userName');
+        const userAvatar = document.getElementById('userAvatar');
+
+        // Section Pages
+        const diwaliWishesPage = document.getElementById('diwaliWishesPage');
+        const rangoliDesignsPage = document.getElementById('rangoliDesignsPage');
+        const diwaliRecipesPage = document.getElementById('diwaliRecipesPage');
+        const diwaliOffersPage = document.getElementById('diwaliOffersPage');
+        const diwaliEventsPage = document.getElementById('diwaliEventsPage');
+        const diwaliGamesPage = document.getElementById('diwaliGamesPage');
+        const appUpdatesPage = document.getElementById('appUpdatesPage');
+
+        // Back buttons
+        const backFromWishes = document.getElementById('backFromWishes');
+        const backFromDesigns = document.getElementById('backFromDesigns');
+        const backFromRecipes = document.getElementById('backFromRecipes');
+        const backFromOffers = document.getElementById('backFromOffers');
+        const backFromEvents = document.getElementById('backFromEvents');
+        const backFromGames = document.getElementById('backFromGames');
+        const backFromUpdates = document.getElementById('backFromUpdates');
+
+        // Show notification
+        function showNotification(message, isError = false) {
+            notification.textContent = message;
+            notification.style.background = isError ? 'rgba(255, 107, 107, 0.9)' : 'rgba(255, 255, 255, 0.9)';
+            notification.style.color = isError ? 'white' : '#333';
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Copy to clipboard function
+        function copyToClipboard(button) {
+            const wishText = button.parentElement.querySelector('.card-content').textContent;
+            navigator.clipboard.writeText(wishText).then(() => {
+                showNotification('Wish copied to clipboard!');
+            });
+        }
+
+        // Start game function
+        function startGame(gameType) {
+            const gameNames = {
+                'quiz': 'Diwali Quiz',
+                'rangoli': 'Rangoli Designer',
+                'memory': 'Diwali Memory Match',
+                'fireworks': 'Fireworks Simulator'
+            };
+            showNotification(`Starting ${gameNames[gameType]}... Enjoy!`);
+        }
+
+        // Form switching functionality
+        showSignup.addEventListener('click', () => {
+            loginForm.classList.remove('active');
+            loginForm.classList.add('hidden');
+            signupForm.classList.remove('hidden');
+            signupForm.classList.add('active');
+        });
+
+        showLogin.addEventListener('click', () => {
+            signupForm.classList.remove('active');
+            signupForm.classList.add('hidden');
+            loginForm.classList.remove('hidden');
+            loginForm.classList.add('active');
+        });
+
+        // Login functionality
+        loginBtn.addEventListener('click', () => {
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!username || !password) {
+                showNotification('Please fill in all fields', true);
+                return;
+            }
+            
+            // Simulate login process
+            showNotification('Logging in...');
+            
+            setTimeout(() => {
+                // Hide login form and show dashboard
+                loginForm.classList.remove('active');
+                loginForm.classList.add('hidden');
+                
+                // Set username and avatar
+                const name = username.split('@')[0];
+                const displayName = name.charAt(0).toUpperCase() + name.slice(1);
+                userName.textContent = displayName;
+                userAvatar.textContent = displayName.charAt(0).toUpperCase();
+                
+                // Show dashboard
+                setTimeout(() => {
+                    dashboard.classList.add('active');
+                    showNotification(`Welcome ${displayName}! Happy Diwali!`);
+                }, 300);
+            }, 1500);
+        });
+
+        // Signup functionality
+        signupBtn.addEventListener('click', () => {
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+            
+            if (!name || !email || !password || !confirmPassword) {
+                showNotification('Please fill in all fields', true);
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showNotification('Passwords do not match', true);
+                return;
+            }
+            
+            if (password.length < 6) {
+                showNotification('Password must be at least 6 characters', true);
+                return;
+            }
+            
+            if (!validateEmail(email)) {
+                showNotification('Please enter a valid email address', true);
+                return;
+            }
+            
+            // Simulate signup process
+            showNotification('Creating your account...');
+            
+            setTimeout(() => {
+                showNotification('Account created successfully! Welcome!');
+                
+                // Hide signup form and show dashboard
+                signupForm.classList.remove('active');
+                signupForm.classList.add('hidden');
+                
+                // Set username and avatar
+                const displayName = name.charAt(0).toUpperCase() + name.slice(1);
+                userName.textContent = displayName;
+                userAvatar.textContent = displayName.charAt(0).toUpperCase();
+                
+                // Show dashboard
+                setTimeout(() => {
+                    dashboard.classList.add('active');
+                    showNotification(`Welcome ${displayName}! Happy Diwali!`);
+                }, 300);
+                
+                // Clear form
+                document.getElementById('signupName').value = '';
+                document.getElementById('signupEmail').value = '';
+                document.getElementById('signupPassword').value = '';
+                document.getElementById('signupConfirmPassword').value = '';
+            }, 1500);
+        });
+
+        // Email validation
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        // Logout functionality
+        logoutBtn.addEventListener('click', () => {
+            // Hide dashboard and show login form
+            dashboard.classList.remove('active');
+            
+            setTimeout(() => {
+                loginForm.classList.remove('hidden');
+                loginForm.classList.add('active');
+                showNotification('Logged out successfully');
+            }, 500);
+            
+            // Clear forms
+            document.getElementById('loginUsername').value = '';
+            document.getElementById('loginPassword').value = '';
+        });
+
+        // Forgot password functionality
+        forgotPassword.addEventListener('click', () => {
+            const email = prompt('Please enter your email address:');
+            if (email) {
+                if (validateEmail(email)) {
+                    showNotification('Password reset link sent to your email');
+                } else {
+                    showNotification('Please enter a valid email address', true);
+                }
+            }
+        });
+
+        // Section navigation
+        document.getElementById('diwaliWishes').addEventListener('click', () => {
+            dashboard.classList.remove('active');
+            setTimeout(() => {
+                diwaliWishesPage.classList.add('active');
+            }, 300);
+        });
+
+        document.getElementById('rangoliDesigns').addEventListener('click', () => {
+            dashboard.classList.remove('active');
+            setTimeout(() => {
+                rangoliDesignsPage.classList.add('active');
+            }, 300);
+        });
+
+        document.getElementById('diwaliRecipes').addEventListener('click', () => {
+            dashboard.classList.remove('active');
+            setTimeout(() => {
+                diwaliRecipesPage.classList.add('active');
+            }, 300);
+        });
+
+        document.getElementById('diwaliOffers').addEventListener('click', () => {
+            dashboard.classList.remove('active');
+            setTimeout(() => {
+                diwaliOffersPage.classList.add('active');
+            }, 300);
+        });
+
+        document.getElementById('diwaliEvents').addEventListener('click', () => {
+            dashboard.classList.remove('active');
+            setTimeout(() => {
+                diwaliEventsPage.classList.add('active');
+            }, 300);
+        });
+
+        document.getElementById('diwaliGames').addEventListener('click', () => {
+            dashboard.classList.remove('active');
+            setTimeout(() => {
+                diwaliGamesPage.classList.add('active');
+            }, 300);
+        });
+
+        document.getElementById('appUpdates').addEventListener('click', () => {
+            dashboard.classList.remove('active');
+            setTimeout(() => {
+                appUpdatesPage.classList.add('active');
+            }, 300);
+        });
+
+        // Back navigation
+        backFromWishes.addEventListener('click', () => {
+            diwaliWishesPage.classList.remove('active');
+            setTimeout(() => {
+                dashboard.classList.add('active');
+            }, 300);
+        });
+
+        backFromDesigns.addEventListener('click', () => {
+            rangoliDesignsPage.classList.remove('active');
+            setTimeout(() => {
+                dashboard.classList.add('active');
+            }, 300);
+        });
+
+        backFromRecipes.addEventListener('click', () => {
+            diwaliRecipesPage.classList.remove('active');
+            setTimeout(() => {
+                dashboard.classList.add('active');
+            }, 300);
+        });
+
+        backFromOffers.addEventListener('click', () => {
+            diwaliOffersPage.classList.remove('active');
+            setTimeout(() => {
+                dashboard.classList.add('active');
+            }, 300);
+        });
+
+        backFromEvents.addEventListener('click', () => {
+            diwaliEventsPage.classList.remove('active');
+            setTimeout(() => {
+                dashboard.classList.add('active');
+            }, 300);
+        });
+
+        backFromGames.addEventListener('click', () => {
+            diwaliGamesPage.classList.remove('active');
+            setTimeout(() => {
+                dashboard.classList.add('active');
+            }, 300);
+        });
+
+        backFromUpdates.addEventListener('click', () => {
+            appUpdatesPage.classList.remove('active');
+            setTimeout(() => {
+                dashboard.classList.add('active');
+            }, 300);
+        });
+
+        // Create fireworks
+        function createFirework() {
+            const firework = document.createElement('div');
+            firework.classList.add('firework');
+            
+            // Random position
+            const x = Math.random() * 100;
+            const y = Math.random() * 100;
+            firework.style.left = `${x}%`;
+            firework.style.top = `${y}%`;
+            
+            // Random color
+            const colors = ['#ff9f43', '#ff6b6b', '#4a69bd', '#ffd700', '#ff9ff3'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            firework.style.background = color;
+            firework.style.boxShadow = `0 0 10px 5px ${color}`;
+            
+            document.body.appendChild(firework);
+            
+            // Animate firework
+            const size = Math.random() * 8 + 2;
+            const duration = Math.random() * 1 + 0.5;
+            
+            firework.animate([
+                { transform: 'scale(0)', opacity: 1 },
+                { transform: `scale(${size})`, opacity: 0 }
+            ], {
+                duration: duration * 1000,
+                easing: 'ease-out'
+            });
+            
+            // Remove after animation
+            setTimeout(() => {
+                firework.remove();
+            }, duration * 1000);
+        }
+        
+        // Create initial fireworks
+        for (let i = 0; i < 20; i++) {
+            setTimeout(() => {
+                createFirework();
+            }, i * 300);
+        }
+        
+        // Continue creating fireworks
+        setInterval(() => {
+            createFirework();
+        }, 800);
+        
+        // Add sparkle effect to diyas
+        document.querySelectorAll('.diya').forEach(diya => {
+            setInterval(() => {
+                const sparkle = document.createElement('div');
+                sparkle.style.position = 'absolute';
+                sparkle.style.width = '4px';
+                sparkle.style.height = '4px';
+                sparkle.style.background = '#ffd700';
+                sparkle.style.borderRadius = '50%';
+                sparkle.style.top = '-20px';
+                sparkle.style.left = '23px';
+                sparkle.style.boxShadow = '0 0 8px 2px #ff9f43';
+                
+                diya.appendChild(sparkle);
+                
+                // Animate sparkle
+                sparkle.animate([
+                    { transform: 'translateY(0)', opacity: 1 },
+                    { transform: 'translateY(-15px)', opacity: 0 }
+                ], {
+                    duration: 1000,
+                    easing: 'ease-out'
+                });
+                
+                // Remove after animation
+                setTimeout(() => {
+                    sparkle.remove();
+                }, 1000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
